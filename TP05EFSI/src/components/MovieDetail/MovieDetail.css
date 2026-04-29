@@ -1,0 +1,13 @@
+.movie-detail {
+  display: flex;
+  gap: 25px;
+  border: 1px solid #ccc;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: white;
+}
+
+.movie-detail img {
+  width: 300px;
+  object-fit: cover;
+}
