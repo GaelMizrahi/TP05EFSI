@@ -17,14 +17,11 @@ function App() {
 
   const API_KEY = "31091a4a";
 
-  useEffect(() => {
-    if (busqueda === "") return;
+useEffect(() => {
+  if (busqueda !== "") {
 
     async function buscarPeliculas() {
       setCargando(true);
-      setError("");
-      setSinResultados(false);
-      setDetalle(null);
 
       try {
         const respuesta = await axios.get(
@@ -33,19 +30,18 @@ function App() {
 
         if (respuesta.data.Response === "True") {
           setPeliculas(respuesta.data.Search);
-        } else {
-          setPeliculas([]);
-          setSinResultados(true);
         }
+
       } catch (error) {
-        setError("Ocurrió un error al buscar las películas.");
+        setError("Error");
       } finally {
         setCargando(false);
       }
     }
 
     buscarPeliculas();
-  }, [busqueda]);
+  }
+}, [busqueda]);
 
   async function verDetalle(imdbID) {
     setCargando(true);
